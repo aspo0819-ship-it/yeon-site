@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YEON — Bag Brand</title>
+<meta name="claude:search" content="Landing page for YEON, a colorful bag brand. A full-screen intro film plays on its own, chosen at random from two: a gray prairie and a whirlwind that lifts a farmhouse to a door opening onto a lime bag, or a gray wardrobe that opens into a pastel pool, an underwater flower corridor and a chrome bag carousel on the sea. Below it, a full-color editorial home page with a photographic capsule-toy machine holding eight miniature objects: pick three, turn the knob, watch a capsule drop and roll out, then open it that reveals your own world card, which you can save as an image or share as a copied link. Fashion e-commerce teaser site.">
+
+<meta name="description" content="무채색에 지친 어른을 위한, 오래 드는 색. 가방 브랜드 YEON.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YEON — 세상의 조각을 담은 가방 브랜드">
+<meta property="og:description" content="첫 가방 Fragment Tote, 라임과 코발트와 크롬 세 가지 색으로 준비 중입니다.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&family=Unbounded:wght@900&family=IBM+Plex+Sans+KR:wght@400&display=swap">
+<style>
+:root{--paper:#F4F6E8;--ink:#000;--line:#CFCFCB;--mute:#6A6A66;--lime:#C6FF00;--cobalt:#1F3FD1;--g:0}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:#000;color:var(--ink);font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wide{font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800}
+.serif{font-family:'Noto Serif KR',serif}
+
+/* ---------- intro ---------- */
+#intro{position:relative;background:#000}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:18px 30px;font-size:16px;font-weight:700;cursor:pointer}
+.beat,.finale{transition:opacity 1.1s ease,transform 1.1s ease}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 65%,rgba(0,0,0,.45))}
+.beat{position:absolute;left:0;right:0;top:50%;margin:0;padding:0 24px;text-align:center;color:#fff;font-weight:700;
+  font-size:clamp(26px,3.6vw,54px);line-height:1.4;letter-spacing:-.02em;text-shadow:0 2px 40px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(calc(-50% + 20px));pointer-events:none}
+.beat.on{opacity:1;transform:translateY(-50%)}
+.finale{transform:translateY(24px)}
+.finale.on{opacity:1;transform:none;pointer-events:auto}
+.finale{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#fff;opacity:0;pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.finale p{margin:0}
+.finale .lead{font-size:clamp(16px,1.6vw,24px);font-weight:700;margin-bottom:10px}
+.finale .logo{font-size:clamp(48px,6vw,96px);line-height:.85}
+.finale .tag{font-size:20px;letter-spacing:.06em;color:var(--lime);margin-top:8px}
+.finale a{pointer-events:auto;display:inline-block;margin-top:16px;background:#fff;color:#000;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:700}
+.chrome{position:absolute;left:0;right:0;z-index:5;display:flex;align-items:center;gap:20px;padding:22px 28px;color:#fff}
+.chrome.top{top:0;justify-content:space-between}
+.chrome.bottom{bottom:0}
+.chrome .mark{font-size:28px;text-decoration:none}
+.pill{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;font-size:14px;display:inline-flex;align-items:center}
+.bar{flex:1;height:2px;background:rgba(255,255,255,.25);position:relative}
+.bar i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--lime)}
+.hint{font-size:13px;min-width:140px;color:rgba(255,255,255,.85)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;background:#000;z-index:4;transition:opacity .6s}
+.loading.done{opacity:0;pointer-events:none}
+
+/* intro gate: while the film is on, the page does not scroll and the home stays hidden */
+html.gate,html.gate body{overflow:hidden;height:100%}
+html.gate #home{display:none}
+html.entered #intro{display:none}
+.finale:not(.on) a{pointer-events:none;visibility:hidden}
+/* ---------- home ---------- */
+#home{background:var(--paper)}
+header.site{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 40px}
+header.site .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px 24px;padding-top:14px;padding-bottom:14px}
+header.site .mark{font-size:30px;letter-spacing:.02em;text-decoration:none}
+header.site nav{display:flex;gap:36px;font-size:14px;font-weight:500}
+header.site nav a,.uline{text-decoration:none}
+.uline{text-decoration:underline;text-underline-offset:5px}
+.meter{justify-self:end;display:flex;align-items:center;gap:10px;font-size:13px;color:#3A3A3A}
+.btn-notify{margin-left:10px;display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font-weight:500;font-size:13px;white-space:nowrap;transition:background .2s}
+.btn-notify:hover{background:var(--cobalt,#1F3FD1)}
+@media (max-width:900px){header.site .wrap{grid-template-columns:1fr auto}header.site nav{grid-column:1/-1;grid-row:2;justify-content:center}}
+@media (max-width:640px){.btn-notify{min-height:44px}.meter #countLabel,.meter span.track{display:none}}
+.meter span.track{width:64px;height:2px;background:var(--line);position:relative;display:inline-block}
+.meter span.track i{position:absolute;left:0;top:0;height:2px;width:0;background:#000;transition:width .6s}
+.masthead{margin:24px 0 0;font-size:clamp(120px,34vw,560px);line-height:.78;text-align:center;white-space:nowrap;overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;gap:40px 48px;margin-top:40px;align-items:flex-end}
+.hero .copy{flex:1 1 380px;display:flex;flex-direction:column;gap:24px;padding-bottom:8px}
+.kicker{margin:0;font-size:14px;font-weight:500;color:#3A3A3A}
+.btn-hero{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:#000;color:#fff;text-decoration:none;font-weight:500;font-size:15px;transition:background .2s,transform .15s}
+.btn-hero:hover{background:var(--cobalt,#1F3FD1)}
+.btn-hero:active{transform:translateY(1px)}
+@media (max-width:640px){header.site nav a,.meter .uline,footer .uline{display:inline-flex;align-items:center;min-height:44px}}
+.hero h1{margin:0;font-size:clamp(32px,3.4vw,50px);line-height:1.3;letter-spacing:-.02em}
+.hero p{margin:0;font-size:16px;line-height:1.8;color:#3A3A3A;max-width:440px}
+.hero .pics{flex:1.3 1 480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pic{position:relative;overflow:hidden;background:#cfcfcb}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .cap{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.r34{aspect-ratio:3/4}.r45{aspect-ratio:4/5}
+section.block{padding:144px 0 120px}
+.rule{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;border-top:1px solid #000;padding-top:20px;margin-bottom:40px}
+.rule h2{margin:0;font-size:32px;letter-spacing:-.02em}
+.rule p{margin:0;font-size:15px;color:#3A3A3A}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+figure{margin:0;display:flex;flex-direction:column;gap:14px}
+figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+figcaption span:last-child{color:var(--mute)}
+.slot{display:flex;align-items:flex-end;padding:16px;font-size:13px}
+#collect{background:#222428;color:#fff;padding:120px 0}
+#collect .wrap{display:flex;flex-wrap:wrap;gap:56px;align-items:center;justify-content:space-between}
+.gcopy{flex:1 1 340px;display:flex;flex-direction:column;gap:22px}
+.gcopy .eyebrow{margin:0;font-size:12px;letter-spacing:.08em;color:var(--lime)}
+.gcopy h2{margin:0;font-size:clamp(56px,6vw,92px);line-height:.92;color:var(--lime);font-stretch:110%;font-weight:900}
+.gcopy .say{margin:0;font-size:22px;font-weight:700;line-height:1.5;min-height:66px}
+.gcopy .sel{margin:12px 0 0;font-size:12px;color:var(--lime);letter-spacing:.06em}
+.gcopy .num{margin:0;font-size:48px;line-height:1;color:var(--lime);font-weight:900;font-stretch:110%}
+.gcopy .note{margin:0;font-size:13px;color:#A8A8A8}
+/* capsule machine: one photo + buttons laid over it (positions in cqw = % of the machine width) */
+.machine{position:relative;flex:0 1 460px;width:100%;max-width:460px;margin:0 auto;container-type:inline-size;aspect-ratio:500/803}
+.vm-img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.vm-sign{position:absolute;left:50.2cqw;top:25.8cqw;transform:translate(-50%,-50%);font-size:17cqw;line-height:1;color:#FF5FA8;letter-spacing:.02em;text-shadow:0 0 2cqw rgba(255,95,168,.55);pointer-events:none;transition:opacity .7s ease .35s}
+.machine.busy .vm-sign,.machine.done .vm-sign{opacity:0;transition:opacity .7s ease}
+.glass{position:absolute;inset:0;pointer-events:none}
+.win{position:absolute;appearance:none;border:0;padding:0;margin:0;background:transparent;cursor:pointer;border-radius:1cqw;pointer-events:auto;transition:background .2s,box-shadow .2s}
+.win{overflow:hidden}
+/* the compartment's own lamp: warm light from the top of the box, a small LED strip, glow on the glass */
+.win::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(120% 85% at 50% -6%,rgba(255,246,224,.95) 0%,rgba(255,226,178,.55) 32%,rgba(255,206,150,.18) 62%,rgba(255,200,140,0) 82%);transition:opacity .35s ease}
+.win::after{content:"";position:absolute;left:12%;right:12%;top:.9cqw;height:.7cqw;border-radius:99px;pointer-events:none;opacity:0;
+  background:#FFF6DE;box-shadow:0 0 1.2cqw .3cqw rgba(255,240,205,.95),0 0 4cqw 1cqw rgba(255,224,170,.55);transition:opacity .35s ease}
+.win:hover::before{opacity:.28}
+.win:nth-of-type(1),.win:nth-of-type(5){left:3.6cqw;width:24.4cqw}
+.win:nth-of-type(2),.win:nth-of-type(6){left:28.8cqw;width:21.2cqw}
+.win:nth-of-type(3),.win:nth-of-type(7){left:50.8cqw;width:21.6cqw}
+.win:nth-of-type(4),.win:nth-of-type(8){left:73.2cqw;width:20.8cqw}
+.win:nth-of-type(-n+4){top:52cqw;height:26.4cqw}
+.win:nth-of-type(n+5){top:79.2cqw;height:24.8cqw}
+.win .nm{z-index:1;position:absolute;left:1cqw;bottom:1cqw;background:rgba(0,0,0,.6);color:#fff;font-size:max(10px,2.4cqw);line-height:1.2;padding:.4cqw 1cqw;border-radius:.6cqw;opacity:0;transition:opacity .2s;white-space:nowrap}
+.win:hover .nm,.win:focus-visible .nm{opacity:1}
+.machine.busy .win .nm{opacity:0}
+.win[aria-pressed="true"]{box-shadow:0 0 4cqw rgba(255,230,180,.38)}
+.win[aria-pressed="true"]::before{opacity:1;animation:lampOn .45s steps(1,end) both}
+.win[aria-pressed="true"]::after{opacity:1;animation:lampOn .45s steps(1,end) both}
+@keyframes lampOn{0%{opacity:.15}18%{opacity:.85}30%{opacity:.3}46%{opacity:1}60%{opacity:.7}100%{opacity:1}}
+.win .ord{position:absolute;top:2.2cqw;right:1.2cqw;z-index:1;min-width:max(18px,4.4cqw);height:max(18px,4.4cqw);padding:0 .8cqw;border-radius:99px;background:rgba(20,18,16,.72);color:#FFF3D6;font-size:max(10px,2.5cqw);font-weight:800;display:grid;place-items:center;text-shadow:0 0 1cqw rgba(255,226,170,.9)}
+.win .ord,.win .ord[hidden]{display:none}
+.win[aria-disabled="true"]{cursor:not-allowed;background:rgba(20,20,24,.45)}
+.win[aria-disabled="true"]:hover{background:rgba(20,20,24,.45)}
+.win[aria-pressed="true"][aria-disabled="true"],.win[aria-pressed="true"][aria-disabled="true"]:hover{background:transparent;cursor:default}
+/* while mixing, the sign board on top of the machine shows the message instead of YEON */
+.mixing{z-index:3;position:absolute;left:16cqw;top:10.4cqw;width:68.4cqw;height:30.8cqw;background:transparent;display:flex;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw;text-align:center;border-radius:3cqw;pointer-events:none}
+.mixing b{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;color:#FF5FA8;font-size:max(13px,6cqw);line-height:1.15;text-shadow:0 0 1.6cqw rgba(255,95,168,.6);animation:signBlink 1s steps(2,jump-none) infinite}
+.mixing small{font-size:max(9px,2.3cqw);letter-spacing:.14em;color:#E0559A;font-weight:700}
+@keyframes signBlink{0%{opacity:1}100%{opacity:.55}}
+.machine.busy .win[aria-pressed="true"]::before{animation:lampPulse .45s ease-in-out infinite alternate}
+@keyframes lampPulse{0%{opacity:.65}100%{opacity:1}}
+.machine.busy .mixing{opacity:1;visibility:visible;transition:opacity .6s ease .6s,visibility 0s}
+.vm-done{z-index:3;position:absolute;left:16cqw;top:10.4cqw;width:68.4cqw;height:30.8cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2cqw;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+.vm-done b{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;color:#FF5FA8;font-size:max(16px,9cqw);line-height:1;text-shadow:0 0 2cqw rgba(255,95,168,.65)}
+.vm-done small{font-size:max(9px,2.3cqw);letter-spacing:.14em;color:#E0559A;font-weight:700}
+.machine.done .vm-done{opacity:1;visibility:visible;transition:opacity .2s ease .25s,visibility 0s;animation:doneFlash .7s steps(1,end) .25s both}
+@keyframes doneFlash{0%{opacity:0}20%{opacity:1}40%{opacity:.3}60%{opacity:1}}
+.vm-knob{position:absolute;left:16cqw;top:112.8cqw;width:18.2cqw;height:18.2cqw;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.vm-knob img{width:100%;height:100%;display:block;border-radius:50%;transition:filter .2s}
+.vm-knob:disabled,.vm-knob[aria-disabled="true"]{cursor:not-allowed}
+.vm-knob[aria-disabled="true"]:hover img{filter:none}
+.card .cardimg{display:block;width:100%;height:auto;border-radius:16px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.card .cardimg[hidden]{display:none}
+.card.has-img .art{display:none}
+.card.has-img #wname,.card.has-img #wdesc{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vm-knob:has(.hintTag:not([hidden])){animation:knobGlow 1.8s ease-in-out infinite}
+.vm-knob:not(:disabled):hover img{filter:brightness(1.08)}
+.vm-knob.turned img{animation:knobPress .55s cubic-bezier(.3,.7,.4,1)}
+.vm-knob img.gear.nudge{animation:knobShake .45s ease-in-out}
+@keyframes knobGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,244,214,0)}50%{box-shadow:0 0 2.6cqw .6cqw rgba(255,244,214,.55)}}
+@keyframes knobPress{0%{transform:none;filter:none}35%{transform:translate(.25cqw,.35cqw) scale(.93);filter:brightness(.86)}100%{transform:none;filter:none}}
+@keyframes knobShake{0%,100%{transform:none}25%{transform:translateX(-.7cqw)}50%{transform:translateX(.6cqw)}75%{transform:translateX(-.3cqw)}}
+.machine{transform-origin:50% 100%}
+.vm-mute{position:absolute;right:0;top:-46px;z-index:4;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#E8E8E4;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s,color .2s}
+.vm-mute:hover{background:rgba(255,255,255,.14)}
+.vm-mute .off{display:none}
+.vm-mute[aria-pressed="true"]{color:#9A9A96}
+.vm-mute[aria-pressed="true"] .on{display:none}
+.vm-mute[aria-pressed="true"] .off{display:block}
+@media (max-width:640px){.vm-mute{min-height:44px;top:-54px}}
+.machine.shaking{animation:sway 3s ease-in-out both}
+@keyframes sway{
+ 0%{transform:none}
+ 6%{transform:translate(-.5cqw,0) rotate(-.7deg)} 12%{transform:translate(.55cqw,-.15cqw) rotate(.8deg)}
+ 18%{transform:translate(-.6cqw,0) rotate(-.9deg)} 24%{transform:translate(.6cqw,-.2cqw) rotate(.9deg)}
+ 30%{transform:translate(-.55cqw,0) rotate(-.8deg)} 36%{transform:translate(.6cqw,-.15cqw) rotate(.9deg)}
+ 42%{transform:translate(-.6cqw,0) rotate(-.9deg)} 48%{transform:translate(.55cqw,-.2cqw) rotate(.8deg)}
+ 54%{transform:translate(-.5cqw,0) rotate(-.7deg)} 60%{transform:translate(.45cqw,-.1cqw) rotate(.6deg)}
+ 68%{transform:translate(-.35cqw,0) rotate(-.45deg)} 76%{transform:translate(.25cqw,0) rotate(.3deg)}
+ 84%{transform:translate(-.15cqw,0) rotate(-.18deg)} 92%{transform:translate(.06cqw,0) rotate(.08deg)}
+ 100%{transform:none}}
+.hintTag{position:absolute;left:-4cqw;top:-7cqw;background:#E36FD8;color:#000;font-size:max(11px,2.6cqw);font-weight:700;padding:.8cqw 1.8cqw;border-radius:4px;transform:rotate(-4deg);white-space:nowrap;pointer-events:none}
+.cap2{position:absolute;left:67.6cqw;top:120.4cqw;width:12cqw;height:12cqw;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden}
+.cap2 .cap-spin{display:block;width:100%;height:100%}
+.cap2 img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1cqw 1cqw rgba(0,0,0,.45))}
+.cap2 .c-open{display:none}
+.cap2.drop{visibility:visible;opacity:1;animation:capDrop 1.7s both}
+.cap2.drop .cap-spin{animation:capRoll 1.7s both}
+.cap2.landed:not(:disabled):hover .c-closed{filter:drop-shadow(0 1cqw 1cqw rgba(0,0,0,.45)) drop-shadow(0 0 2cqw rgba(255,180,220,.9))}
+.cap2.flying{visibility:hidden}
+.flyer{position:fixed;inset:0;z-index:49;pointer-events:none;background:rgba(0,0,0,0);transition:background .5s ease}
+.flyer.dim{background:rgba(0,0,0,.6)}
+.flyer .fc{position:absolute;left:0;top:0;will-change:transform}
+.flyer .fc img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.flyer .fc .c-open{opacity:0}
+.flyer .fc.pop .c-closed{opacity:0}
+.flyer .fc.pop .c-open{opacity:1;animation:capPop .4s cubic-bezier(.3,1.6,.5,1) both}
+.flyer .burst{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,rgba(255,250,235,.95) 0%,rgba(255,214,236,.55) 22%,rgba(198,255,0,.18) 45%,rgba(255,255,255,0) 70%)}
+.flyer .burst.on{animation:burst .7s ease-out both}
+@keyframes burst{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+.cap2.open .c-closed{display:none}
+.cap2.open .c-open{display:block;animation:capPop .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes capDrop{
+ 0%{transform:translate(0,-4cqw) scale(.9);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 8%{opacity:1}
+ 26%{transform:translate(0,6cqw) scale(.95);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+ 36%{transform:translate(0,3cqw) scale(.95);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 45%{transform:translate(0,6cqw) scale(.95);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+ 50%{transform:translate(0,5cqw) scale(.95);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 54%{transform:translate(0,6cqw) scale(.95);animation-timing-function:cubic-bezier(.4,0,.9,.6)}
+ 70%{transform:translate(6cqw,6cqw) scale(1);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 82%{transform:translate(10cqw,26.6cqw) scale(1.3);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+ 88%{transform:translate(11.5cqw,24.8cqw) scale(1.3);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 93%{transform:translate(13cqw,26.6cqw) scale(1.3);animation-timing-function:cubic-bezier(0,0,.3,1)}
+ 100%{transform:translate(14.4cqw,26.6cqw) scale(1.3);opacity:1}
+}
+@keyframes capRoll{0%,54%{transform:rotate(0)}70%{transform:rotate(55deg)}82%{transform:rotate(100deg)}96%{transform:rotate(148deg)}100%{transform:rotate(140deg)}}
+@keyframes capPop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.result{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:50;padding:20px}
+.result.open{display:grid}
+.card{position:relative;background:#F3F1EA;color:#000;border-radius:24px;max-width:clamp(420px,46vw,640px);width:100%;max-height:calc(100svh - 32px);overflow:auto;padding:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;gap:clamp(14px,1.3vw,20px)}
+.card .x{position:absolute;top:clamp(28px,2.6vw,42px);right:clamp(28px,2.6vw,42px);z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.card .x:hover{background:#000}
+.card .art{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card .art span{position:absolute;left:clamp(12px,1.2vw,20px);bottom:clamp(8px,.9vw,14px);font-size:clamp(28px,2.6vw,40px);color:var(--lime);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.card h3{margin:4px 0 0;font-size:clamp(26px,2.5vw,38px);letter-spacing:-.02em}
+.card p{margin:0;font-size:clamp(14px,1.15vw,17px);line-height:1.7;color:#333}
+.card .btns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,.8vw,12px);margin-top:4px}
+.card .btns button,.card .btns a{min-height:clamp(44px,3.9vw,58px);border-radius:10px;border:2px solid #000;background:#fff;font-weight:700;font-size:clamp(14px,1.1vw,17px);cursor:pointer;display:grid;place-items:center;text-decoration:none;color:#000}
+.card .btns .kakao{grid-column:1/-1;background:#FEE500;border-color:#FEE500}
+/* notice dialog */
+.notice{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.55)}
+.notice.open{display:grid}
+.nbox{position:relative;width:100%;max-width:560px;background:#F4F5EA;color:#141414;border:3px solid #1A1A1A;padding:44px 48px 48px;box-shadow:20px 20px 0 #E8448E}
+.nbox .eb{margin:0 0 24px;font-size:18px;letter-spacing:.06em}
+.nbox h4{margin:0 0 28px;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.nbox p.ntext{margin:0 0 40px;font-size:clamp(17px,1.6vw,22px);line-height:1.75;white-space:pre-line;word-break:keep-all}
+.nbox button{width:100%;min-height:64px;border:0;background:var(--lime);color:#000;font-size:18px;font-weight:900;cursor:pointer}
+.nbox button:hover{filter:brightness(.95)}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:90;background:#141414;color:#fff;padding:14px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.nbox{padding:32px 24px 28px;box-shadow:12px 12px 0 #E8448E}}
+#story .wrap{display:flex;flex-wrap:wrap;gap:48px 64px;align-items:center}
+#story .pic{flex:1 1 380px}
+#story .quote{flex:1.2 1 420px;display:flex;flex-direction:column;gap:28px}
+#story .quote p:first-child{margin:0;font-size:clamp(22px,2.3vw,34px);line-height:1.7;letter-spacing:-.01em;font-weight:500;word-break:keep-all;text-wrap:pretty}
+#story .quote p:first-child span{display:block}
+#story .quote p:last-child{margin:0;font-size:14px;color:var(--mute)}
+footer{background:#0047FF;color:#fff;padding:120px 0 40px}
+footer .big{margin:0;font-size:clamp(64px,11vw,170px);line-height:.86;color:var(--lime)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:64px}
+footer .row p{margin:0;font-size:22px;line-height:1.5}
+footer .note{margin:96px 0 0;padding-top:20px;border-top:1px solid #333;font-size:13px;color:#A8A8A8}
+@media (max-width:640px){.wrap{padding:0 20px}section.block{padding:96px 0 80px}header.site nav{gap:20px}}
+/* Figma 시안 글씨체: 한글 제목 Black Han Sans, 영문 디스플레이 Unbounded */
+.hero h1,.rule h2,.card h3,.nbox h4{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0}
+.gcopy h2,footer .big{font-family:'Unbounded','Archivo',sans-serif;font-weight:900;font-stretch:100%}
+.gcopy h2{font-size:clamp(44px,5vw,80px);line-height:1}
+footer .big{font-size:clamp(44px,7.4vw,120px);line-height:1}
+#bags figcaption span:last-child{color:#3A3A3A}
+#story{background:#FF2E93}#story .quote p:last-child{color:#1A1A1A}
+footer .note{border-top-color:rgba(255,255,255,.3);color:#DDE3FF}
+/* ---------- Figma 07 시안 반영 ---------- */
+.hero2{background:var(--paper) url(assets/hero-ff.jpg) 28.9% center/cover no-repeat}
+.hero2 .hin{min-height:900px;display:flex;flex-direction:column;justify-content:space-between;padding-top:136px;padding-bottom:62px}
+.hero2 .logo{display:block;width:min(718px,100%);height:auto;margin-left:64px}
+.hero2 .copy{align-self:flex-start;margin-left:36px;padding:24px 28px;border-radius:16px;background:rgba(244,246,232,.15);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero2 h1{margin:0;font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(40px,4.45vw,64px);line-height:1.15;color:#0B0A0A;letter-spacing:0}
+.hero2 p{margin:0;font-family:'NanumBarunGothic','Noto Sans KR',sans-serif;font-size:20px;line-height:1.15;color:#000}
+#chapters{background:#DFFF00;padding:120px 20px}
+#chapters,#bags,#collect,#soon{scroll-margin-top:64px}
+.chap{max-width:1263px;margin:0 auto;display:flex;align-items:center;gap:clamp(32px,4.2vw,60px);color:#222428}
+.chap+.chap{margin-top:160px}
+.chap.dark{color:#000}
+.chap .txt{flex:0 1 480px;display:flex;flex-direction:column;gap:21px}
+.chap .no{margin:0;font-family:'Unbounded','Archivo',sans-serif;font-weight:900;font-size:clamp(72px,9vw,130px);line-height:1.15}
+.chap h2{margin:0;display:flex;flex-direction:column;gap:21px}
+.chap h2 .en{font-family:'Unbounded','Archivo',sans-serif;font-weight:900;font-size:clamp(40px,4.7vw,68px);line-height:1.15}
+.chap h2 .ko{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:clamp(32px,3.6vw,52px);line-height:1.15}
+.chap .cbody{margin:0;font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif;font-size:17px;line-height:1.7}
+.chap .ph{flex:1 1 0;min-width:0;aspect-ratio:723/408;background:#fff;object-fit:cover;display:block;height:auto}
+#bags{background:#FF2E93;padding:100px 0}
+#bags .rule{max-width:1226px;margin:0 auto 100px}
+#bags .grid3{max-width:1185px;margin:0 auto;gap:40px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#bags .pic.r45{aspect-ratio:368/525}
+#soon{background:#0047FF url(assets/soon.jpg) center/cover no-repeat;color:#DFFF00;overflow:hidden}
+.cs-in{max-width:1440px;margin:0 auto;min-height:760px;padding:110px 102px 122px}
+#soon h2{margin:0;font-family:'Unbounded','Archivo',sans-serif;font-weight:900;font-size:clamp(56px,9.7vw,140px);line-height:1.15}
+.cs-sub{margin:68px 0 0;font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-size:24px;line-height:1.15}
+.kakao-cta{margin-top:17px;width:320px;max-width:100%;height:60px;border-radius:8px;background:#FEE500;color:#191919;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-size:17px;transition:filter .2s}
+.kakao-cta:hover{filter:brightness(.95)}
+.cs-note{margin:13px 0 0;font-family:'IBM Plex Sans KR','Noto Sans KR',sans-serif;font-size:13px;color:#F4F6E8}
+footer{background:#0047FF;padding:20px 0}
+footer .flogo{display:block;width:min(1296px,100%);height:auto}
+footer .note{margin:16px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:13px;color:#DDE3FF}
+/* wide screens (e.g. a 16-inch MacBook at ~2056px): keep the 1440 Figma layout's structure,
+   but with roomy side margins, a hero that fits the window height and slightly larger type */
+@media (min-width:1441px){
+  :root{--side:max(72px,calc((100vw - 1600px) / 2))}
+  .wrap,header.site .wrap{max-width:none;padding-left:var(--side);padding-right:var(--side)}
+  .hero2{background-position:center 58%}
+  .hero2 .hin{min-height:clamp(760px,calc(100svh - 63px),1080px);padding-top:clamp(96px,11vh,150px);padding-bottom:clamp(64px,9vh,120px)}
+  .hero2 .logo{width:clamp(560px,34vw,720px);margin-left:0}
+  .hero2 .copy{margin-left:-28px;padding:26px 28px}
+  .hero2 h1{font-size:clamp(58px,3.3vw,70px);line-height:1.2}
+  .hero2 p{font-size:19px;line-height:1.65;margin-top:12px}
+  #chapters{padding:170px var(--side)}
+  .chap{max-width:1600px;width:100%;gap:clamp(72px,5.5vw,120px)}
+  .chap+.chap{margin-top:190px}
+  .chap .txt{flex:0 0 520px;gap:24px}
+  .chap h2{gap:18px}
+  .chap .no{font-size:120px;line-height:1.05}
+  .chap h2 .en{font-size:62px;line-height:1.1}
+  .chap h2 .ko{font-size:44px}
+  .chap .cbody{font-size:18px;line-height:1.85;max-width:460px;margin-top:6px}
+  #bags{padding:160px 0}
+  #bags .rule{max-width:1400px;margin:0 auto 96px;padding-top:26px}
+  #bags .rule h2{font-size:38px}
+  #bags .rule p{font-size:16px}
+  #bags .grid3{max-width:1400px;margin:0 auto;gap:56px;grid-template-columns:repeat(3,1fr)}
+  #bags figure{gap:18px}
+  #bags figcaption{font-size:15px}
+  #collect{padding:170px 0}
+  #collect .wrap{justify-content:space-between;gap:96px}
+  .gcopy{flex:0 1 640px}
+  .machine{flex-basis:500px;max-width:500px}
+  .cs-in{max-width:none;min-height:0;padding:170px var(--side) 170px}
+  #soon{background-position:center 40%}
+  footer{padding:40px 0 32px}
+  footer .flogo{width:100%}
+}
+@media (max-width:820px){
+  .hero2 .hin{min-height:620px;padding-top:40px;padding-bottom:40px}
+  .hero2 h1{font-size:clamp(24px,7.2vw,34px);line-height:1.25}
+  .hero2 .logo{margin-left:0}
+  .hero2 .copy{margin-left:0;padding:20px 22px;background:rgba(244,246,232,.15);border-radius:16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .hero2 .copy h1{margin-bottom:12px}
+  .hero2 p{font-size:14px;line-height:1.6;margin-top:8px;text-wrap:balance}
+  .chap,.chap.rev{flex-direction:column;align-items:stretch;gap:24px}
+  .chap .txt{flex:none;order:1}
+  .chap .ph{flex:none;width:100%;order:2}
+  .chap+.chap{margin-top:56px}
+  #chapters{padding:72px 20px}
+  #bags{padding:72px 0}
+  #bags .rule{margin-bottom:48px}
+  #bags .rule h2{font-size:24px}
+  #bags .rule p{font-size:13px}
+  .cs-in{min-height:0;padding:56px 20px 72px}
+  .cs-sub{margin-top:36px}
+}
+/* phones: logo and copy on top, the bag scene as a band underneath that fades into the page colour,
+   so the bag is fully visible and the text never sits on top of it */
+@media (max-width:640px){
+  .hero2{background:linear-gradient(180deg,#F4F6E8 0%,#F4F6E8 34%,rgba(244,246,232,0) 50%),url(assets/hero-ff.jpg) 74% 100%/auto min(560px,128vw) no-repeat,#F4F6E8}
+  .hero2 .hin{min-height:0;justify-content:flex-start;gap:22px;padding-top:36px;padding-bottom:min(430px,100vw)}
+}
+/* ---------- Day 49: 48일차 동작 복구 ---------- */
+.win .tile .ord{position:absolute;top:4px;right:4px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#000;color:var(--lime);box-shadow:0 0 0 2px var(--lime);font-size:12px;font-weight:900;display:grid;place-items:center}
+.win .tile .ord[hidden]{display:none}
+.win[aria-pressed="true"] .tile::after{content:none}
+.win[aria-disabled="true"]{cursor:not-allowed}
+.win[aria-disabled="true"] .tile{opacity:.35;filter:grayscale(.6)}
+.gear.nudge{animation:yeon-nudge .5s ease-in-out}
+@keyframes yeon-nudge{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-15deg)}40%,80%{transform:rotate(15deg)}}
+.card .btns #again{grid-column:1/-1}
+.card .btns #saveCard:disabled{opacity:.4;cursor:not-allowed}
+.saveview{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.75)}
+.saveview.open{display:grid}
+.saveview .sbox{background:#F3F1EA;color:#000;border-radius:18px;max-width:420px;width:100%;max-height:100%;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.saveview img{width:100%;height:auto;border-radius:10px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;pointer-events:auto}
+.saveview p{margin:0;font-size:14px;line-height:1.6}
+.saveview button{min-height:44px;border-radius:8px;border:2px solid #000;background:#fff;font-weight:700;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gear,.meter span.track i,.vm-knob img{transition:none}.gear.nudge{animation:none}.vm-knob:has(.hintTag:not([hidden])){animation:none;box-shadow:0 0 2.6cqw .6cqw rgba(255,244,214,.55)}.win[aria-pressed="true"]::before,.win[aria-pressed="true"]::after,.vm-knob.turned img,.vm-knob img.gear.nudge,.machine.shaking{animation:none}.machine.done .vm-done{animation:none}.mixing b,.machine.busy .win[aria-pressed="true"]::before{animation:none}.cap2.drop,.cap2.drop .cap-spin{animation:none}.cap2.drop{transform:translate(14.4cqw,26.6cqw) scale(1.3)}.cap2.open .c-open{animation:none}}
+/* ---------- Day 50 피드백: 채도 낮추기 (뽑기 기계처럼 탁한 색) ---------- */
+/* 글씨 색은 원래 색 유지 (보스 결정): 라임 글씨는 그대로, 배경만 탁하게 */
+.nbox button{background:#D2E37E}
+#chapters{background:#D3DB9C}
+#bags,#story{background:#D9A3B4}
+#soon{background-color:#56658A;background-image:linear-gradient(rgba(58,62,74,.5),rgba(58,62,74,.5)),url(assets/soon.jpg)}
+footer{background:#4F5C80}
+footer .flogo path{fill:#E0A6B7}
+.nbox{box-shadow:20px 20px 0 #CF95A8}
+/* 검정 글씨는 모두 #000으로 통일 (보스 결정) */
+.hero2 h1,.hero p,.kicker,.meter,#countLabel,.chap,.rule p,#bags figcaption span,#bags figcaption span:last-child,.card p,.nbox,.kakao-cta{color:#000}
+/* ---------- Day 50 피드백: 작은 화면 ---------- */
+@media (max-width:640px){
+  header.site .wrap{gap:2px 12px;padding-top:8px;padding-bottom:4px}
+  header.site .mark{font-size:22px}
+  .meter span.track{display:none}
+  .btn-notify{min-height:36px;padding:0 14px;font-size:12px;margin-left:0}
+  header.site nav{gap:20px;font-size:13px}
+  header.site nav a{min-height:36px}
+  #chapters,#bags,#collect,#soon{scroll-margin-top:96px}
+  .notice{padding:16px}
+  .nbox{max-width:360px;padding:24px 20px 20px;box-shadow:6px 6px 0 #CF95A8}
+  .nbox .eb{font-size:13px;margin-bottom:12px}
+  .nbox h4{font-size:24px;margin-bottom:12px}
+  .nbox p.ntext{font-size:15px;line-height:1.65;margin-bottom:22px;white-space:normal}
+  .nbox button{min-height:48px;font-size:16px}
+  .result{padding:12px}
+  .card{padding:14px;gap:12px;border-radius:18px;max-height:calc(100svh - 24px)}
+  .card .cardimg{width:auto;max-width:100%;max-height:min(46svh,360px);margin:0 auto;object-fit:contain}
+  .card .x{top:20px;right:20px;width:36px;height:36px;font-size:18px}
+  .card .btns{gap:8px}
+  .card .btns button,.card .btns a{min-height:44px;font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<section id="intro" aria-label="YEON 인트로">
+  <div class="stage">
+    <video id="film" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+    <button class="bigplay" type="button" id="play" hidden>영상 보기</button>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="loading" id="loading">영상을 불러오는 중… <span id="lp">0%</span></div>
+
+    <p class="beat serif" data-film="oz" data-from=".12" data-to=".32">모든 것이 회색이었다.<br>들판도, 집도, 옷장도.</p>
+    <p class="beat serif" data-film="oz" data-from=".34" data-to=".55">어느 날, 바람이 불었다.</p>
+    <p class="beat serif" data-film="oz" data-from=".57" data-to=".8">그리고 낯선 곳에 내려앉았다.</p>
+    <p class="beat serif" data-film="closet" data-from=".07" data-to=".2">옷장에는 회색뿐이었다.<br>코트도, 가방도, 하루도.</p>
+    <p class="beat serif" data-film="closet" data-from=".23" data-to=".44">어느 아침, 문을 열었다.</p>
+    <p class="beat serif" data-film="closet" data-from=".47" data-to=".8">그리고 세상이 흘러 들어왔다.</p>
+    <div class="finale" id="finale">
+      <p class="lead serif">당신의 색은 원래 당신 안에 있었다.</p>
+      <p class="logo wide">YEON</p>
+      <p class="tag wide">KEEP YOUR COLOR</p>
+      <a href="#home" id="enter">홈으로 들어가기</a>
+    </div>
+
+    <div class="chrome top">
+      <a class="mark wide" href="#home" aria-label="YEON 홈으로">YEON</a>
+      <a class="pill" href="#home" id="skip">건너뛰기</a>
+    </div>
+    <div class="chrome bottom">
+      <span class="hint" id="hint">재생 중</span>
+      <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
+      <button class="pill" type="button" id="auto">일시정지</button>
+    </div>
+  </div>
+</section>
+
+<div id="home">
+  <header class="site">
+    <div class="wrap">
+      <a class="mark wide" href="#home">YEON</a>
+      <nav aria-label="주요 메뉴"><a href="#chapters">이야기</a><a href="#bags">가방</a><a href="#collect">영감 뽑기</a><a href="#soon" data-nav>출시 소식</a></nav>
+      <div class="meter"><span id="countLabel">고른 조각 0/3</span><span class="track" aria-hidden="true"><i id="meterfill"></i></span><a class="btn-notify" href="#soon">출시 알림 받기</a></div>
+    </div>
+  </header>
+
+  <section class="hero2" aria-labelledby="h1">
+    <div class="wrap hin">
+      <svg class="logo" viewBox="0 0 718 177" role="img" aria-label="YEON" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H53.0542L88.4236 60.18L123.793 0H176.847L113.182 102.66V177H63.665V102.66L0 0ZM198.069 0H339.547V38.94H247.586V69.03H325.399V107.97H247.586V138.06H339.547V177H198.069V0ZM410.286 0H488.099L537.616 49.56V127.44L488.099 177H410.286L360.768 127.44V49.56L410.286 0ZM431.507 42.48L410.286 63.72V113.28L431.507 134.52H466.877L488.099 113.28V63.72L466.877 42.48H431.507ZM558.837 0H611.892L668.483 92.04V0H718V177H664.946L608.355 84.96V177H558.837V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#000"/></svg>
+      <div class="copy">
+        <h1 id="h1">세상의 모든 것을 담아<br>나만의 세계를 만든다</h1>
+        <p>반복되는 일상 속, 어느 순간부터 나의 세상은 무채색이 되었다. <br>하지만 세상은 여전히 색으로 가득했다. <br>그래서 다시 보기로 했다. 그리고 담기로 했다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" aria-label="YEON의 세 가지 장면">
+    <div class="chap"><div class="txt"><p class="no" aria-hidden="true">01</p><h2><span class="en">DISCOVER</span><span class="ko">발견</span></h2><p class="cbody">영감은 전시장에만 있지 않아요. 골목의 간판, 콘크리트의 구멍, 하늘에 놓친 풍선. 고개를 돌리는 순간이 시작입니다.</p></div><img class="ph" src="assets/ch1.jpg" alt="분홍 들판 한가운데 기울어진 표지판과 구멍 난 콘크리트 벽" width="1456" height="816" loading="lazy" decoding="async"></div>
+    <div class="chap rev"><img class="ph" src="assets/ch2.jpg" alt="파스텔 타일 수영장 가장자리에 모인 소화전, 가로등, 빨랫줄" width="1456" height="816" loading="lazy" decoding="async"><div class="txt"><p class="no" aria-hidden="true">02</p><h2><span class="en">COLLECT</span><span class="ko">담기</span></h2><p class="cbody">정리하지 않아도 됩니다. 어울리지 않는 것끼리 부딪힐 때 취향이 생겨요. 일단 담고, 이유는 나중에.</p></div></div>
+    <div class="chap dark"><div class="txt"><p class="no" aria-hidden="true">03</p><h2><span class="en">MY WORLD</span><span class="ko">나만의 세계</span></h2><p class="cbody">모인 조각은 누구와도 겹치지 않는 지도가 됩니다. 설명할 필요 없는, 당신만의 좌표.</p></div><img class="ph" src="assets/ch3.jpg" alt="분홍 들판 속 작은 부스와 가로등이 있는 길" width="1456" height="816" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section id="bags" class="block">
+    <div class="wrap">
+      <div class="rule"><h2 class="serif">Fragment Tote, 세 가지 색</h2><p>같은 형태, 다른 색. 출시 전 미리 보기입니다.</p></div>
+      <div class="grid3">
+        <figure><div class="pic r45"><img src="assets/bag-lime.jpg" alt="분홍 들판의 벽돌 받침 위, 블랙 퍼와 체인을 단 라임 Fragment Tote" width="504" height="720" loading="lazy" decoding="async"></div><figcaption><span>라임, 크롬 핸들</span><span>[가격]</span></figcaption></figure>
+        <figure><div class="pic r45 slot" style="background:var(--cobalt);color:#fff">제품 컷: 코발트</div><figcaption><span>코발트 나일론, 라임 핸들</span><span>[가격]</span></figcaption></figure>
+        <figure><div class="pic r45"><img src="assets/bag-chrome.jpg" alt="바다 위 회전목마에 걸린 크롬 YEON 가방" width="820" height="1025" loading="lazy" decoding="async"></div><figcaption><span>크롬 코팅 가죽, 라임 핸들</span><span>[가격]</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="collect" aria-labelledby="gtitle">
+    <div class="wrap">
+      <div class="gcopy">
+        <p class="eyebrow">// INTERACTIVE — 영감 수집</p>
+        <h2 id="gtitle" class="wide">FILL YOUR<br>YEON</h2>
+        <p class="say" id="say" aria-live="polite">조각 3개를 고르고<br>손잡이를 돌려 보세요.</p>
+        <div><p class="sel">SELECTED</p><p class="num wide" id="num">0 / 3</p></div>
+        <p class="note">고른 칸을 다시 누르면 선택이 풀려요.</p>
+      </div>
+      <div class="machine" id="machine">
+        <img class="vm-img" src="assets/vm.webp" alt="" width="500" height="803" decoding="async">
+        <button type="button" class="vm-mute" id="mute" aria-pressed="false" aria-label="효과음 끄기"><svg class="on" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="off" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="ml">소리 켜짐</span></button>
+        <span class="vm-sign wide" aria-hidden="true">YEON</span>
+        <div class="vm-done" aria-hidden="true"><b>완료!</b><small>CAPSULE READY</small></div>
+        <div class="glass" id="glass" role="group" aria-label="조각 고르기, 3개까지">
+          <div class="mixing" aria-hidden="true"><b>조각을 모아<br>세계 생성 중…</b><small>MIXING YOUR WORLD</small></div>
+        </div>
+        <button type="button" id="handle" class="vm-knob" aria-label="손잡이 돌리기"><span class="hintTag" id="tag" hidden>손잡이를 돌려 주세요</span><img class="gear" src="assets/vm-knob.webp" alt="" width="91" height="91"></button>
+        <button type="button" id="capsule" class="cap2" disabled aria-label="캡슐 열기"><span class="cap-spin"><img class="c-closed" src="assets/cap-closed.webp" alt="" width="240" height="239"><img class="c-open" src="assets/cap-open.webp" alt="" width="240" height="243"></span></button>
+      </div>
+    </div>
+    <div class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="wname">
+      <div class="card">
+        <button type="button" class="x" id="closeCard" aria-label="닫기">✕</button>
+        <div class="art"><img src="assets/bag.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="wide">YEON</span></div>
+        <img id="cardimg" class="cardimg" alt="" hidden>
+        <h3 class="serif" id="wname">나만의 세계</h3>
+        <p id="wdesc"></p>
+        <div class="btns">
+          <button type="button" id="saveCard" disabled title="정식 사이트에서 열려요">카드 저장하기</button>
+          <button type="button" id="shareCard">SNS 공유하기</button>
+          <button type="button" id="again">선택 다시 하기</button>
+          <a class="kakao" href="#soon" id="toSoon">카카오톡 알림 받기</a>
+        </div>
+      </div>
+    </div>
+    <div class="saveview" id="saveview" role="dialog" aria-modal="true" aria-labelledby="savetitle">
+      <div class="sbox">
+        <h3 id="savetitle" style="margin:0;font-size:18px">나의 YEON 카드</h3>
+        <img id="saveimg" alt="">
+        <p id="savehelp">이미지를 길게 눌러 저장하세요. (PC는 오른쪽 클릭)</p>
+        <button type="button" id="saveClose">카드로 돌아가기</button>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="ntitle">
+    <div class="nbox">
+      <p class="eb wide" id="neb">YEON / COMING SOON</p>
+      <h4 id="ntitle">카카오톡 채널 준비 중</h4>
+      <p class="ntext" id="nbody">아직 채널이 열리지 않았어요.
+준비를 마치면 이 버튼에서 첫 소식을 전할게요.</p>
+      <button type="button" id="nok">확인</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section id="soon" aria-labelledby="cstitle">
+    <div class="cs-in">
+      <h2 id="cstitle">COMING<br>SOON</h2>
+      <p class="cs-sub">첫 신호를 먼저 받아보세요</p>
+      <a class="kakao-cta" href="#soon"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M11 2C5.5 2 1 5.5 1 9.8C1 12.6 2.9 15 5.7 16.4L4.7 20.2L9.2 17.4L11 17.5C16.5 17.5 21 14 21 9.8C21 5.6 16.5 2 11 2Z" fill="#191919"/></svg><span>카카오톡으로 알림 받기</span></a>
+      <p class="cs-note">카카오톡 채널을 추가하면 첫 소식을 가장 먼저 보내드려요.</p>
+    </div>
+  </section>
+  <footer>
+    <div class="wrap">
+      <svg class="flogo" viewBox="0 0 1296 320" role="img" aria-label="YEON" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H95.7635L159.606 108.532L223.448 0H319.212L204.296 185.143V319.212H114.916V185.143L0 0ZM357.517 0H612.887V70.2266H446.897V124.493H587.35V194.719H446.897V248.985H612.887V319.212H357.517V0ZM740.571 0H881.025L970.404 89.3793V229.833L881.025 319.212H740.571L651.192 229.833V89.3793L740.571 0ZM778.877 76.6108L740.571 114.916V204.296L778.877 242.601H842.719L881.025 204.296V114.916L842.719 76.6108H778.877ZM1008.71 0H1104.47L1206.62 165.99V0H1296V319.212H1200.24L1098.09 153.222V319.212H1008.71V0Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF2E93"/></svg>
+      <p class="note">과제용 시안입니다. 브랜드와 채널은 준비 중입니다.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var clamp=function(v){return Math.max(0,Math.min(1,v));};
+  var intro=document.getElementById('intro'), film=document.getElementById('film');
+  // always open at the top of the intro: no restored scroll position, no leftover #section in the address
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+  if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  window.scrollTo(0,0);
+  window.addEventListener('load',function(){window.scrollTo(0,0);});
+  document.documentElement.classList.add('gate');
+  // two films: pick one at random, and show the other one next visit
+  var FILMS={oz:{src:'assets/intro.mp4',poster:'assets/poster.jpg',finale:.84,rate:.85},
+             closet:{src:'assets/closet.mp4',poster:'assets/poster-closet.jpg',finale:.86,rate:.95,fast:[7.0,12.4,1.45]}};
+  var filmKey=Math.random()<.5?'oz':'closet';
+  try{var last=localStorage.getItem('yeon-film');if(last&&FILMS[last])filmKey=last==='oz'?'closet':'oz';localStorage.setItem('yeon-film',filmKey);}catch(e){}
+  film.poster=FILMS[filmKey].poster; film.src=FILMS[filmKey].src;
+  // play the films a little slower than they were made, so scenes and captions have room to breathe
+  var RATE=FILMS[filmKey].rate||1;
+  function setRate(){try{film.defaultPlaybackRate=RATE;film.playbackRate=RATE;}catch(e){}}
+  setRate(); film.addEventListener('loadedmetadata',setRate); film.addEventListener('play',setRate);
+  var beats=[].slice.call(document.querySelectorAll('.beat')).filter(function(b){
+    if(b.dataset.film!==filmKey){b.remove();return false;}return true;});
+  var finale=document.getElementById('finale');
+  var barfill=document.getElementById('barfill'), hint=document.getElementById('hint');
+  var loading=document.getElementById('loading'), lp=document.getElementById('lp');
+
+  // the intro film plays on its own (muted), with pause, replay and skip
+  var autoBtn=document.getElementById('auto'), playBtn=document.getElementById('play');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hideLoading(){loading.classList.add('done');}
+  film.addEventListener('loadeddata',hideLoading);
+  film.addEventListener('playing',hideLoading);
+  if(film.readyState>=2)hideLoading();
+  film.addEventListener('progress',function(){try{if(film.buffered.length&&film.duration)lp.textContent=Math.round(film.buffered.end(0)/film.duration*100)+'%';}catch(e){}});
+  setTimeout(hideLoading,6000);
+  function tryPlay(){
+    var pr=film.play();
+    if(pr&&pr.catch)pr.catch(function(){playBtn.hidden=false;hideLoading();});
+  }
+  // play only while the intro is on screen and the page is visible
+  // when the person leaves the site (panel or tab hidden) and comes back, the film starts over from the beginning;
+  // when they only scrolled down and back, it carries on where it was
+  var userPaused=false, onScreen=!('IntersectionObserver' in window), awayY=null;
+  function canRun(){return onScreen&&!document.hidden&&!userPaused&&!film.ended&&!reduce&&playBtn.hidden;}
+  function restart(){userPaused=false;try{film.currentTime=0;}catch(e){}if(canRun())tryPlay();}
+  function leave(){if(!film.paused)film.pause();}
+  function comeBack(left){if(left||film.ended&&left!==false){restart();}else if(canRun()&&film.paused)tryPlay();}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      var vis=es[0].intersectionRatio>0.4;
+      if(!vis&&onScreen){onScreen=false;awayY=window.scrollY;leave();}
+      else if(vis&&!onScreen){onScreen=true;var left=awayY!==null&&Math.abs(window.scrollY-awayY)<2;awayY=null;comeBack(left);}
+    },{threshold:[0,0.4,1]}).observe(intro);
+  }
+  document.addEventListener('visibilitychange',function(){if(document.hidden)leave();else comeBack(true);});
+  window.addEventListener('pageshow',function(e){if(e.persisted)comeBack(true);});
+  if(reduce){film.removeAttribute('autoplay');film.pause();playBtn.hidden=false;}
+  else if(film.readyState>=3){if(canRun())tryPlay();}
+  else film.addEventListener('canplay',function(){if(canRun())tryPlay();},{once:true});
+  playBtn.addEventListener('click',function(){playBtn.hidden=true;film.currentTime=film.ended?0:film.currentTime;tryPlay();});
+  autoBtn.addEventListener('click',function(){
+    playBtn.hidden=true;
+    if(film.ended){userPaused=false;film.currentTime=0;tryPlay();}
+    else if(film.paused){userPaused=false;tryPlay();}
+    else {userPaused=true;film.pause();}
+  });
+  // the underwater stretch of the closet film runs quicker than the rest
+  function rateAt(t){
+    var f=FILMS[filmKey], r=f.rate||1;
+    if(!f.fast)return r;
+    var a=f.fast[0], b=f.fast[1], v=f.fast[2], e=.5;
+    var k=Math.max(0,Math.min(1,(t-a)/e))*Math.max(0,Math.min(1,(b-t)/e));
+    return r+(v-r)*k;
+  }
+  function sync(){
+    var want=rateAt(film.currentTime); if(Math.abs(film.playbackRate-want)>.02){try{film.playbackRate=want;}catch(e){}}
+    var t=film.duration?clamp(film.currentTime/film.duration):0;
+    beats.forEach(function(b){b.classList.toggle('on',t>=+b.dataset.from&&t<+b.dataset.to);});
+    finale.classList.toggle('on',t>=FILMS[filmKey].finale||film.ended);
+    barfill.style.width=(t*100)+'%';
+    hint.textContent=film.ended?'색이 다 돌아왔습니다':(film.paused?'일시정지됨':'재생 중');
+    autoBtn.textContent=film.ended?'다시 보기':(film.paused?'재생':'일시정지');
+    requestAnimationFrame(sync);
+  }
+  requestAnimationFrame(sync);
+
+  function goHome(ev){if(ev)ev.preventDefault();film.pause();
+    var root=document.documentElement; root.classList.remove('gate'); root.classList.add('entered');
+    window.scrollTo(0,0);}
+  document.getElementById('skip').addEventListener('click',goHome);
+  document.getElementById('enter').addEventListener('click',goHome);
+  var introMark=document.querySelector('#intro .chrome.top .mark'); if(introMark)introMark.addEventListener('click',goHome);
+
+  // FILL YOUR YEON: pick 3 fragments, turn the handle, open the capsule
+  var FR=[
+    ['가로등 불빛','라임 컬러의 몸판','#C6FF00'],['골목 표지판','코발트 파이핑','#1F3FD1'],
+    ['은빛 난간','크롬 곡선 손잡이','#C9CDD3'],['수영장 타일','격자 퀼팅 패턴','#2EB8A6'],
+    ['소화전','둥근 잠금 버클','#E2412E'],['빨랫줄','스트랩의 굵은 스티치','#F2E7D3'],
+    ['현관문','열고 닫는 앞포켓','#E9A800'],['회오리','소용돌이 지퍼 풀','#16235E']
+  ];
+  var MOOD=['몽환','산책','새벽','여름','비밀','축제','고요','모험'];
+  var glass=document.getElementById('glass'), machine=document.getElementById('machine');
+  var handle=document.getElementById('handle'), capsule=document.getElementById('capsule'), tag=document.getElementById('tag');
+  var say=document.getElementById('say'), num=document.getElementById('num'), result=document.getElementById('result');
+  var pick=[], stage='pick';
+  FR.forEach(function(f,i){
+    var b=document.createElement('button');b.type='button';b.className='win';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="nm"></span><span class="ord" hidden></span>';
+    b.querySelector('.nm').textContent=f[0];
+    b.setAttribute('aria-label',f[0]+', '+f[1]);
+    b.addEventListener('click',function(){
+      if(stage!=='pick')return;
+      var k=pick.indexOf(i);
+      unlockAudio();
+      if(k>=0){pick.splice(k,1);sfx.tick(.7);}else if(pick.length<3){pick.push(i);sfx.tick(1);}else sfx.bonk();
+      draw();
+    });
+    glass.insertBefore(b,glass.querySelector('.mixing'));
+  });
+  function draw(){
+    var full=pick.length===3;
+    [].forEach.call(glass.querySelectorAll('.win'),function(b,i){
+      var k=pick.indexOf(i), o=b.querySelector('.ord');
+      b.setAttribute('aria-pressed',k>=0);
+      o.hidden=k<0; o.textContent=k>=0?String(k+1):'';
+      if(stage!=='pick'||(full&&k<0))b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled');
+    });
+    num.textContent=pick.length+' / 3';
+    document.getElementById('countLabel').textContent='고른 조각 '+pick.length+'/3';
+    document.getElementById('meterfill').style.width=(pick.length/3*100)+'%';
+    handle.disabled=false;if(stage!=='pick')handle.setAttribute('aria-disabled','true');else handle.removeAttribute('aria-disabled');
+    tag.hidden=!(stage==='pick'&&full);
+    capsule.disabled=stage!=='ready';
+    capsule.tabIndex=stage==='ready'?0:-1;
+  }
+  var gear=handle.querySelector('.gear'), mixT=null;
+  gear.addEventListener('animationend',function(){gear.classList.remove('nudge');});
+  handle.addEventListener('click',function(){
+    if(stage!=='pick')return;
+    if(pick.length<3){
+      say.textContent='조각 3개를 먼저 골라 주세요 (지금 '+pick.length+' / 3)';
+      unlockAudio();sfx.bonk();
+      if(!reduce){gear.classList.remove('nudge');void gear.offsetWidth;gear.classList.add('nudge');}
+      return;
+    }
+    stage='mixing';gear.classList.remove('nudge');handle.classList.add('turned');machine.classList.add('busy');draw();
+    say.innerHTML='조각을 섞는 중이에요…';
+    unlockAudio();sfx.clunk();
+    later(function(){sfx.motor(3.05);},800);
+    // 0s press → YEON fades → 0.6s message fades in → 0.8s the machine sways for 3s → ding, 완료 → capsule drops → back to YEON
+    later(function(){if(!reduce)machine.classList.add('shaking');},800);
+    later(function(){
+      stage='done';machine.classList.remove('busy','shaking');machine.classList.add('done');draw();
+      say.innerHTML='완료! 캡슐이 나와요.';ding();
+    },3900);
+    later(function(){
+      stage='dropping';draw();say.innerHTML='캡슐이 굴러 나와요…';
+      capsule.classList.remove('landed','open');void capsule.offsetWidth;capsule.classList.add('drop');sfx.drop(reduce);
+      var landed=function(){if(stage!=='dropping')return;stage='ready';capsule.classList.add('landed');
+        say.innerHTML='캡슐이 나왔어요.<br>캡슐을 눌러 열어 보세요.';draw();capsule.focus({preventScroll:true});
+        later(function(){machine.classList.remove('done');},700);};
+      if(reduce)later(landed,900);else capsule.addEventListener('animationend',function onEnd(e){if(e.target!==capsule)return;capsule.removeEventListener('animationend',onEnd);landed();});
+    },5000);
+  });
+  // timers for the machine sequence, all cleared on reset
+  var timers=[];
+  function later(fn,ms){timers.push(setTimeout(fn,ms));}
+  function clearLater(){timers.forEach(clearTimeout);timers=[];}
+  // the bell when the capsule is ready, made with Web Audio (no sound file)
+  var actx=null;
+  function unlockAudio(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!actx)actx=new C();if(actx.state==='suspended')actx.resume();}catch(e){}}
+  // machine sounds, all synthesised with Web Audio: button tick, knob clunk, motor + rattle, capsule bounces, whoosh, pop
+  var noiseBuf=null, master=null, muted=false;
+  try{muted=localStorage.getItem('yeon-mute')==='1';}catch(e){}
+  var muteBtn=document.getElementById('mute');
+  function paintMute(){muteBtn.setAttribute('aria-pressed',String(muted));muteBtn.setAttribute('aria-label',muted?'효과음 켜기':'효과음 끄기');muteBtn.querySelector('.ml').textContent=muted?'소리 꺼짐':'소리 켜짐';}
+  muteBtn.addEventListener('click',function(){muted=!muted;try{localStorage.setItem('yeon-mute',muted?'1':'0');}catch(e){}
+    if(master&&actx)master.gain.setTargetAtTime(muted?0:.9,actx.currentTime,.03);paintMute();if(!muted){unlockAudio();sfx.tick(.8);}});
+  paintMute();
+  function bus(){if(!master){master=actx.createGain();master.gain.value=muted?0:.9;master.connect(actx.destination);}return master;}
+  function noise(){if(!noiseBuf){var n=actx.sampleRate*2;noiseBuf=actx.createBuffer(1,n,actx.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;}return noiseBuf;}
+  function tone(f,f2,dur,vol,type,at){var t=actx.currentTime+(at||0)+.005,o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(bus());o.start(t);o.stop(t+dur+.03);}
+  function hit(freq,q,dur,vol,type,at){var t=actx.currentTime+(at||0)+.005,s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=noise();f.type=type||'bandpass';f.frequency.value=freq;f.Q.value=q;
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(bus());s.start(t,Math.random()*1.5);s.stop(t+dur+.02);}
+  var sfx={
+    tick:function(v){if(!actx)return;try{hit(3200,3,.035,.35*v);tone(1900,1500,.04,.12*v,'square');}catch(e){}},
+    bonk:function(){if(!actx)return;try{tone(230,150,.14,.28,'triangle');hit(900,1,.06,.12,'lowpass');}catch(e){}},
+    clunk:function(){if(!actx)return;try{tone(140,55,.22,.55);hit(700,1,.09,.45,'lowpass');hit(2600,4,.03,.25,'bandpass',.11);tone(1100,700,.05,.08,'square',.11);}catch(e){}},
+    // gacha crank, not a motor: three turns of a ratchet ("드르르륵") with capsules knocking around inside
+    motor:function(sec){if(!actx)return;try{
+      var turns=3, gap=.22, len=(sec-gap*(turns-1)-.1)/turns;
+      for(var k=0;k<turns;k++){
+        var start=k*(len+gap), n=11;
+        for(var i=0;i<n;i++){
+          var f=i/(n-1), at=start+len*(f*.85+f*f*.15)+(Math.random()-.5)*.008, v=.16+.1*Math.sin(Math.PI*f);
+          hit(2600+Math.random()*900,6,.018,v,'bandpass',at);
+          tone(1400+Math.random()*200,0,.012,v*.25,'square',at);
+        }
+        hit(1500,2,.05,.22,'bandpass',start+len);tone(520,380,.05,.12,'triangle',start+len);
+      }
+      for(var j=0;j<18;j++){
+        var a=.1+Math.random()*(sec-.3), vv=.05+Math.random()*.1, ff=700+Math.random()*700;
+        tone(ff,ff*.85,.05,vv,'sine',a);hit(1600+Math.random()*1500,3,.03,vv*.9,'bandpass',a);
+      }
+    }catch(e){}},
+    drop:function(quick){if(!actx)return;try{
+      var plan=quick?[[0,.45]]:[[.44,.5],[.77,.3],[.92,.18],[1.39,.42],[1.58,.2]];
+      plan.forEach(function(p){tone(760,520,.07,p[1]*.5,'sine',p[0]);hit(1900,3,.05,p[1]*.6,'bandpass',p[0]);hit(400,1,.06,p[1]*.4,'lowpass',p[0]);});
+      if(!quick){hit(1200,.8,.3,.05,'bandpass',1.0);hit(1200,.8,.12,.04,'bandpass',1.6);}
+    }catch(e){}},
+    whoosh:function(sec){if(!actx)return;try{var t=actx.currentTime+.01,s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();s.buffer=noise();f.type='bandpass';f.Q.value=1.2;
+      f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2400,t+sec*.6);f.frequency.exponentialRampToValueAtTime(900,t+sec);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+sec*.5);g.gain.linearRampToValueAtTime(0,t+sec);s.connect(f);f.connect(g);g.connect(bus());s.start(t);s.stop(t+sec+.05);}catch(e){}},
+    pop:function(){if(!actx)return;try{tone(1200,300,.14,.4,'sine');hit(3000,2,.04,.35,'bandpass');tone(2400,2600,.5,.06,'sine',.05);}catch(e){}}
+  };
+  function ding(){
+    if(!actx)return;
+    try{
+      var t=actx.currentTime+.02, out=actx.createGain();out.gain.value=.22;out.connect(bus());
+      [[1568,1,1.6],[3136,.35,.7],[4704,.12,.35],[1175,.0,0]].forEach(function(p,i){
+        if(!p[1])return;
+        var o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=p[0];
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p[1],t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+p[2]);
+        o.connect(g);g.connect(out);o.start(t);o.stop(t+p[2]+.05);
+      });
+      // a second, softer strike like a counter bell
+      var o2=actx.createOscillator(),g2=actx.createGain(),t2=t+.16;o2.type='sine';o2.frequency.value=2093;
+      g2.gain.setValueAtTime(0,t2);g2.gain.linearRampToValueAtTime(.45,t2+.006);g2.gain.exponentialRampToValueAtTime(.0001,t2+1.2);
+      o2.connect(g2);g2.connect(out);o2.start(t2);o2.stop(t2+1.3);
+    }catch(e){}
+  }
+  var flyer=null;
+  function clearFlyer(){if(flyer){flyer.remove();flyer=null;}capsule.classList.remove('flying');}
+  capsule.addEventListener('click',function(){
+    if(stage!=='ready')return;stage='opened';draw();
+    if(reduce||!document.body.animate){capsule.classList.add('open');showCard();return;}
+    // lift the capsule out of the machine and fly it to the middle of the screen, then open it there
+    var r=capsule.getBoundingClientRect();
+    flyer=document.createElement('div');flyer.className='flyer';flyer.setAttribute('aria-hidden','true');
+    flyer.innerHTML='<div class="burst"></div><div class="fc"><img class="c-closed" src="assets/cap-closed.webp" alt=""><img class="c-open" src="assets/cap-open.webp" alt=""></div>';
+    document.body.appendChild(flyer);
+    var fc=flyer.querySelector('.fc'), burst=flyer.querySelector('.burst');
+    var size=Math.min(260,Math.min(innerWidth,innerHeight)*.42);
+    fc.style.width=fc.style.height=size+'px';
+    var sx=r.left+r.width/2-size/2, sy=r.top+r.height/2-size/2, s0=r.width/size;
+    var tx=innerWidth/2-size/2, ty=innerHeight/2-size/2;
+    var midX=(sx+tx)/2, midY=Math.min(sy,ty)-Math.min(160,innerHeight*.18);
+    capsule.classList.add('flying');unlockAudio();sfx.whoosh(.82);
+    requestAnimationFrame(function(){flyer.classList.add('dim');});
+    var a=fc.animate([
+      {transform:'translate('+sx+'px,'+sy+'px) scale('+s0+') rotate(140deg)'},
+      {transform:'translate('+midX+'px,'+midY+'px) scale('+((s0+1)/2)+') rotate(400deg)',offset:.55},
+      {transform:'translate('+tx+'px,'+ty+'px) scale(1.06) rotate(712deg)',offset:.9},
+      {transform:'translate('+tx+'px,'+ty+'px) scale(1) rotate(720deg)'}
+    ],{duration:820,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+    a.onfinish=function(){
+      if(stage!=='opened'||!flyer)return;
+      fc.classList.add('pop');burst.classList.add('on');sfx.pop();
+      mixT=setTimeout(function(){mixT=null;showCard();
+        if(flyer){flyer.style.transition='opacity .35s';flyer.style.opacity='0';var f=flyer;setTimeout(function(){f.remove();},380);flyer=null;}
+      },520);
+    };
+  });
+  function showCard(){
+    // 순서와 상관없이 같은 조각 3개면 같은 카드 (Day 50 결정). 합 % 8 → 분위기 8개가 각 7가지 조합씩 고르게 나옴
+    var s=pick.slice().sort(function(x,y){return x-y;});
+    var a=FR[s[0]],b=FR[s[1]],c=FR[s[2]];
+    document.getElementById('wname').textContent=MOOD[(s[0]+s[1]+s[2])%MOOD.length]+'의 세계';
+    var obj=function(w){var c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?'을':'를');};
+    document.getElementById('wdesc').textContent=a[0]+'에서 '+obj(a[1])+', '+b[0]+'에서 '+obj(b[1])+', '+c[0]+'에서 '+obj(c[1])+' 가져온 가방. 당신이 고른 세 조각으로 만든 세계입니다.';
+    openCard();paintCard();
+    say.innerHTML='나만의 세계가<br>열렸어요.';
+  }
+  function bgNodes(){return document.querySelectorAll('#home > header, #home > section:not(#collect), #home > footer, #collect > .wrap');}
+  function setInert(on){[].forEach.call(bgNodes(),function(el){el.inert=on;if(on)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');});}
+  function openCard(){result.classList.add('open');setInert(true);document.getElementById('again').focus();}
+  function reset(){if(mixT){clearTimeout(mixT);mixT=null;}clearLater();closeSave(true);pick=[];stage='pick';handle.classList.remove('turned');machine.classList.remove('busy','done','shaking');gear.classList.remove('nudge');capsule.classList.remove('drop','landed','open');clearFlyer();result.classList.remove('open');clearCardImg();setInert(false);say.innerHTML='조각 3개를 고르고<br>손잡이를 돌려 보세요.';draw();var w=glass.querySelector('.win');if(w)w.focus();}
+  document.getElementById('again').addEventListener('click',reset);
+  document.getElementById('closeCard').addEventListener('click',reset);
+  result.addEventListener('click',function(e){if(e.target===result)reset();});
+  // notice dialog (알림 받기 / 공유 대체)
+  var notice=document.getElementById('notice'), nok=document.getElementById('nok'), lastFocus=null;
+  var SOON={eb:'YEON / COMING SOON',title:'카카오톡 채널 준비 중',body:'아직 채널이 열리지 않았어요.\n준비를 마치면 이 버튼에서 첫 소식을 전할게요.'};
+  function openNotice(c){c=c||SOON;lastFocus=document.activeElement;
+    document.getElementById('neb').textContent=c.eb;document.getElementById('ntitle').textContent=c.title;document.getElementById('nbody').textContent=c.body;
+    notice.classList.add('open');nok.focus();}
+  function closeNotice(){notice.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+  nok.addEventListener('click',closeNotice);
+  notice.addEventListener('click',function(e){if(e.target===notice)closeNotice();});
+  [].forEach.call(document.querySelectorAll('a[href="#soon"]:not([data-nav])'),function(a){a.addEventListener('click',function(e){e.preventDefault();openNotice();});});
+  // share
+  var toastEl=document.getElementById('toast'), toastT=null;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove('on');},4000);}
+  // 공유: 공유 문구 + 사이트 링크 복사 (48일차 결정)
+  var SHARE_URL='https://aspo0819-ship-it.github.io/yeon-site/';
+  document.getElementById('shareCard').addEventListener('click',function(){
+    var name=document.getElementById('wname').textContent;
+    var text='나의 YEON 세계는 \u2018'+name+'\u2019. 세상에서 주운 조각으로 만든 가방.';
+    var url=SHARE_URL;
+    function fallback(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+' '+url).then(function(){toast('공유 문구와 링크를 복사했어요');},function(){openNotice({eb:'YEON / SHARE',title:'친구에게 공유하기',body:text+'\n'+url});});}
+      else openNotice({eb:'YEON / SHARE',title:'친구에게 공유하기',body:text+'\n'+url});}
+    fallback();
+  });
+  // 카드 저장: 카드를 이미지로 만들어 보여 주고, 길게 누르기 · 오른쪽 클릭으로 저장
+  var saveview=document.getElementById('saveview'), saveimg=document.getElementById('saveimg');
+  function closeSave(silent){if(!saveview.classList.contains('open'))return;saveview.classList.remove('open');if(!silent)document.getElementById('saveCard').focus();}
+  function wrapText(ctx,t,x,y,max,lh,dry){var line='',lines=[];t.split(' ').forEach(function(w){var test=line?line+' '+w:w;if(ctx.measureText(test).width>max&&line){lines.push(line);line=w;}else line=test;});if(line)lines.push(line);if(!dry)lines.forEach(function(l,i){ctx.fillText(l,x,y+i*lh);});return lines.length;}
+  // 바로 저장(downloads): 쓸 수 있으면 버튼 한 번으로 PNG 저장, 못 쓰면 이미지 화면으로 대신
+  var dl=null;
+  try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){dl=d;},function(){});}catch(e){}
+  function dataToBytes(u){var b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+  var lastUrl=null;
+  function showSave(dataUrl){
+    try{if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(new Blob([dataToBytes(dataUrl)],{type:'image/png'}));saveimg.src=lastUrl;}catch(e){saveimg.src=dataUrl;}
+    saveimg.alt='나의 YEON 카드: '+document.getElementById('wname').textContent;
+    saveview.classList.add('open');document.getElementById('saveClose').focus();
+  }
+  // 카드 이미지: 카드가 열릴 때 미리 만들어 카드 안에 보여 준다 → 카드에서 바로 길게 눌러 저장 (Day 50)
+  var cardUrl=null, cardImg=document.getElementById('cardimg'), cardEl=result.querySelector('.card'), cardSeq=0;
+  function makeCard(cb){
+    var img=result.querySelector('.art img');
+    var go=function(){
+      var W=1080,c=document.createElement('canvas');c.width=W;var x=c.getContext('2d');
+      x.font="34px 'Noto Sans KR',sans-serif";var n=wrapText(x,document.getElementById('wdesc').textContent,40,860,1000,52,true);
+      var H=860+(n-1)*52+130;c.height=H;x=c.getContext('2d');
+      x.fillStyle='#F3F1EA';x.fillRect(0,0,W,H);
+      var iw=1000,ih=625,nw=img.naturalWidth,nh=img.naturalHeight,sx=0,sy=0,sw=nw,sh=nh,r=iw/ih;
+      if(nw&&nh){if(nw/nh>r){sw=nh*r;sx=(nw-sw)/2;}else{sh=nw/r;sy=(nh-sh)/2;}try{x.drawImage(img,sx,sy,sw,sh,40,40,iw,ih);}catch(e){}}
+      x.fillStyle='#C6FF00';x.font="800 64px Archivo, sans-serif";x.fillText('YEON',72,630);
+      x.fillStyle='#000';x.font="72px 'Black Han Sans','Noto Sans KR',sans-serif";x.fillText(document.getElementById('wname').textContent,40,780);
+      x.fillStyle='#333';x.font="34px 'Noto Sans KR',sans-serif";wrapText(x,document.getElementById('wdesc').textContent,40,860,1000,52);
+      x.fillStyle='#000';x.font="700 28px 'Noto Sans KR',sans-serif";x.fillText('KEEP YOUR COLOR · YEON',40,H-60);
+      cb(c.toDataURL('image/png'));
+    };
+    var ready=function(){if(img.complete&&img.naturalWidth)go();else{img.loading='eager';img.addEventListener('load',go,{once:true});img.addEventListener('error',go,{once:true});}};
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ready,ready);else ready();
+  }
+  function paintCard(){
+    var seq=++cardSeq;
+    makeCard(function(url){
+      if(seq!==cardSeq||!result.classList.contains('open'))return;
+      cardUrl=url;
+      try{if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(new Blob([dataToBytes(url)],{type:'image/png'}));cardImg.src=lastUrl;}catch(e){cardImg.src=url;}
+      cardImg.hidden=false;cardEl.classList.add('has-img');
+    });
+  }
+  function clearCardImg(){cardSeq++;cardUrl=null;cardImg.hidden=true;cardImg.removeAttribute('src');cardEl.classList.remove('has-img');}
+  // 카드 저장 (Day 51: GitHub Pages에서 켬). PC는 바로 다운로드, 휴대폰은 공유창(아이폰 "이미지 저장"), 안 되면 길게 눌러 저장 안내
+  var SAVE_ON=true;
+  var saveBtn=document.getElementById('saveCard');
+  if(saveBtn&&SAVE_ON){saveBtn.disabled=false;saveBtn.removeAttribute('title');}
+  var isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+  function cardName(){return 'YEON_'+document.getElementById('wname').textContent.replace(/\s+/g,'_')+'.png';}
+  function downloadCard(name,blob){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},5000);}
+  if(saveBtn&&SAVE_ON)saveBtn.addEventListener('click',function(){
+    var hint='저장이 안 되면 카드 이미지를 길게 눌러 저장하세요';
+    if(!cardUrl){toast('카드를 준비하고 있어요. 잠시 뒤 다시 눌러 주세요');return;}
+    var name=cardName(), blob=new Blob([dataToBytes(cardUrl)],{type:'image/png'});
+    if(dl){
+      dl.save({filename:name,data:blob}).then(function(){toast('카드 이미지를 저장했어요');},function(err){
+        var code=err&&err.code;
+        if(code==='declined')toast('저장을 취소했어요');
+        else if(code==='rate_limited')toast('잠시 뒤 다시 눌러 주세요');
+        else{dl=null;toast(hint);}
+      });
+      return;
+    }
+    if(isMobile){
+      try{var file=new File([blob],name,{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file],title:'나의 YEON 카드'}).then(function(){toast('카드 이미지를 내보냈어요');},function(e){if(e&&e.name==='AbortError')return;toast(hint);});
+          return;
+        }
+      }catch(e){}
+      downloadCard(name,blob);toast(hint);return;
+    }
+    downloadCard(name,blob);toast('카드 이미지를 저장했어요');
+  });
+  document.getElementById('saveClose').addEventListener('click',function(){closeSave();});
+  saveview.addEventListener('click',function(e){if(e.target===saveview)closeSave();});
+  // 카드가 열려 있는 동안 Tab 초점은 카드(또는 저장 화면) 안에서만 돈다
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||!result.classList.contains('open')||notice.classList.contains('open'))return;
+    var box=saveview.classList.contains('open')?saveview:result;
+    var f=[].filter.call(box.querySelectorAll('button,a[href]'),function(el){return !el.disabled&&el.getClientRects().length;});
+    if(!f.length)return; var a=f[0], z=f[f.length-1], act=document.activeElement;
+    if(e.shiftKey&&(act===a||!box.contains(act))){e.preventDefault();z.focus();}
+    else if(!e.shiftKey&&(act===z||!box.contains(act))){e.preventDefault();a.focus();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+    if(notice.classList.contains('open')){closeNotice();return;}
+    if(saveview.classList.contains('open')){closeSave();return;}
+    if(result.classList.contains('open'))reset();});
+  draw();
+})();
+</script>
+</body>
+</html>
