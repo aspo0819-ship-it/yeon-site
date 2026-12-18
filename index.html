@@ -387,16 +387,19 @@ footer .note{margin:16px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,
 /* ---------- Day 51: 캡슐은 출구 구멍 안에서 나와 정가운데에 멈춤 ---------- */
 .cap2{left:67.6cqw;top:123.2cqw}
 @keyframes capDrop{
- 0%{transform:translate(0,-13.8cqw);clip-path:inset(100% 0 0 0);opacity:1;animation-timing-function:cubic-bezier(.55,0,1,.45)}
- 30%{transform:translate(0,0);clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
- 40%{transform:translate(0,-2.4cqw);clip-path:inset(5% 0 0 0);animation-timing-function:cubic-bezier(.55,0,1,.45)}
- 48%,56%{transform:translate(0,0);clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.4,0,.9,.6)}
- 70%{transform:translate(0,5cqw) scale(1.08);clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.55,0,1,.45)}
- 82%{transform:translate(0,23.8cqw) scale(1.3);animation-timing-function:cubic-bezier(0,.55,.45,1)}
- 88%{transform:translate(0,22cqw) scale(1.3);animation-timing-function:cubic-bezier(.55,0,1,.45)}
- 93%,100%{transform:translate(0,23.8cqw) scale(1.3);clip-path:inset(0 0 0 0);opacity:1}
+ 0%{transform:translate(0,-13.8cqw) scale(1,1);clip-path:inset(100% 0 0 0);opacity:1;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 30%{transform:translate(0,0) scale(1,1);clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(0,.55,.45,1)}
+ 40%{transform:translate(0,-2.4cqw) scale(1,1);clip-path:inset(5% 0 0 0);animation-timing-function:cubic-bezier(.55,0,1,.45)}
+ 48%,56%{transform:translate(0,0) scale(1,1);clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.45,0,.8,.5)}
+ 64%{transform:translate(0,3cqw) scale(1.05,1.05);clip-path:inset(0 0 0 0);animation-timing-function:cubic-bezier(.5,0,1,1)}
+ 80%{transform:translate(0,24.6cqw) scale(1.36,1.2);animation-timing-function:cubic-bezier(0,0,.4,1)}
+ 82%{transform:translate(0,23.8cqw) scale(1.3,1.3);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+ 87%{transform:translate(0,20.8cqw) scale(1.3,1.3);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+ 93%{transform:translate(0,23.8cqw) scale(1.3,1.3);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+ 96.5%{transform:translate(0,22.9cqw) scale(1.3,1.3);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+ 100%{transform:translate(0,23.8cqw) scale(1.3,1.3);clip-path:inset(0 0 0 0);opacity:1}
 }
-@keyframes capRoll{0%,56%{transform:rotate(0)}70%{transform:rotate(40deg)}82%{transform:rotate(100deg)}96%{transform:rotate(148deg)}100%{transform:rotate(140deg)}}
+@keyframes capRoll{0%,56%{transform:rotate(0)}64%{transform:rotate(14deg)}80%{transform:rotate(30deg)}87%{transform:rotate(22deg)}93%,100%{transform:rotate(18deg)}}
 @media (prefers-reduced-motion:reduce){.cap2.drop{transform:translate(0,23.8cqw) scale(1.3)}}
 /* ---------- Day 51: 인트로 자막 — 고운 망점 판 + 얇은 글씨 ---------- */
 .beat{left:50%;right:auto;width:max-content;max-width:calc(100% - 32px);padding:22px 36px;font-weight:300;
@@ -791,8 +794,8 @@ footer .flogo path{fill:#E0A6B7}
       }
     }catch(e){}},
     drop:function(quick){if(!actx)return;try{
-      var plan=quick?[[0,.45]]:[[.51,.5],[.82,.3],[1.39,.42],[1.58,.2]];
-      if(!quick){hit(1200,.8,.3,.05,'bandpass',1.0);hit(1200,.8,.12,.04,'bandpass',1.6);}
+      var plan=quick?[[0,.45]]:[[.51,.5],[.82,.3],[1.36,.45],[1.58,.2],[1.64,.08]];
+      if(!quick){hit(1200,.8,.2,.05,'bandpass',.98);}
       plan.forEach(function(p){tone(760,520,.07,p[1]*.5,'sine',p[0]);hit(1900,3,.05,p[1]*.6,'bandpass',p[0]);hit(400,1,.06,p[1]*.4,'lowpass',p[0]);});
       
     }catch(e){}},
